@@ -1,16 +1,17 @@
 package com.manacommunity.api.service;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.dto.CommunityLeaderRequest;
 import com.manacommunity.api.dto.CommunityLeaderResponse;
-import com.manacommunity.api.exception.DuplicateResourceException;
+import com.manacommunity.common.exception.DuplicateResourceException;
 import com.manacommunity.api.exception.InvalidInputException;
-import com.manacommunity.api.exception.ResourceNotFoundException;
-import com.manacommunity.api.model.Community;
+import com.manacommunity.common.exception.ResourceNotFoundException;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.model.CommunityLeader;
 import com.manacommunity.api.repository.CommunityLeaderRepository;
 import com.manacommunity.api.repository.CommunityRepository;
-import com.manacommunity.api.user.model.AppUser;
-import com.manacommunity.api.user.repository.AppUserRepository;
+import com.manacommunity.common.user.model.AppUser;
+import com.manacommunity.common.user.repository.AppUserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -200,3 +201,6 @@ public class CommunityDirectoryService {
 
     public record DirectoryStats(long totalMembers, long executiveCount, long committeeCount) {}
 }
+
+
+

@@ -1,6 +1,7 @@
 package com.manacommunity.api.dto.email;
 
-import com.manacommunity.api.model.EmailTemplateStatus;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.enums.EmailTemplateStatus;
 import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDateTime;
@@ -127,3 +128,5 @@ public final class EmailTemplateManagementDtos {
     public record PreviewResponse(String subject, String html) {
     }
 }
+
+

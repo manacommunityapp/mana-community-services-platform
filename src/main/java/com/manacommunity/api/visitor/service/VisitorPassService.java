@@ -1,13 +1,14 @@
 package com.manacommunity.api.visitor.service;
 
-import com.manacommunity.api.model.Community;
-import com.manacommunity.api.user.model.AppUser;
-import com.manacommunity.api.user.repository.AppUserRepository;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
+import com.manacommunity.common.user.model.AppUser;
+import com.manacommunity.common.user.repository.AppUserRepository;
 import com.manacommunity.api.service.NotificationManagementService;
-import com.manacommunity.api.model.NotificationType;
-import com.manacommunity.api.model.NotificationCategory;
-import com.manacommunity.api.model.ReferenceType;
-import com.manacommunity.api.model.NotificationPriority;
+import com.manacommunity.common.enums.NotificationType;
+import com.manacommunity.common.enums.NotificationCategory;
+import com.manacommunity.common.enums.ReferenceType;
+import com.manacommunity.common.enums.NotificationPriority;
 import com.manacommunity.api.visitor.dto.VisitorPassRequest;
 import com.manacommunity.api.visitor.dto.VisitorPassResponse;
 import com.manacommunity.api.visitor.entity.VisitorPass;
@@ -476,3 +477,6 @@ public class VisitorPassService {
         }
     }
 }
+
+
+

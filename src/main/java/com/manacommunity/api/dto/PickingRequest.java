@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -11,3 +12,4 @@ public record PickingRequest(
     String origin,
     List<MoveLineRequest> moveLines
 ) {}
+

@@ -1,7 +1,9 @@
 package com.manacommunity.api.email;
 
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.dto.email.EmailTemplateManagementDtos.*;
-import com.manacommunity.api.exception.ResourceNotFoundException;
+import com.manacommunity.common.exception.ResourceNotFoundException;
 import com.manacommunity.api.model.*;
 import com.manacommunity.api.repository.*;
 import lombok.RequiredArgsConstructor;
@@ -462,3 +464,6 @@ public class EmailTemplateManagementService {
         return code.trim().toUpperCase().replaceAll("[^A-Z0-9_\\-]", "_");
     }
 }
+
+
+

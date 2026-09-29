@@ -1,5 +1,6 @@
 package com.manacommunity.api.email.builder.dto;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.email.builder.entity.EmailThemeConfig;
 
 import java.time.LocalDateTime;
@@ -25,3 +26,4 @@ public record EmailThemeResponse(
         );
     }
 }
+

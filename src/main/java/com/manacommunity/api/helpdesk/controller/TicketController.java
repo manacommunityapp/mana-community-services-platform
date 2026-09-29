@@ -1,10 +1,11 @@
 package com.manacommunity.api.helpdesk.controller;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.helpdesk.dto.TicketRequest;
 import com.manacommunity.api.helpdesk.dto.TicketResponse;
 import com.manacommunity.api.helpdesk.service.TicketService;
-import com.manacommunity.api.user.model.AppUser;
-import com.manacommunity.api.user.security.UserPrincipal;
+import com.manacommunity.common.user.model.AppUser;
+import com.manacommunity.common.user.security.UserPrincipal;
 import com.manacommunity.api.user.service.LoggedInUserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -96,3 +97,5 @@ public class TicketController {
         return ResponseEntity.ok(ticketService.addComment(id, body.get("message"), user));
     }
 }
+
+

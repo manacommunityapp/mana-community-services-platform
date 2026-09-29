@@ -1,10 +1,11 @@
 package com.manacommunity.api.noticeboard.controller;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.noticeboard.dto.NoticeRequest;
 import com.manacommunity.api.noticeboard.dto.NoticeResponse;
 import com.manacommunity.api.noticeboard.service.NoticeService;
-import com.manacommunity.api.user.model.AppUser;
-import com.manacommunity.api.user.security.UserPrincipal;
+import com.manacommunity.common.user.model.AppUser;
+import com.manacommunity.common.user.security.UserPrincipal;
 import com.manacommunity.api.user.service.LoggedInUserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -92,3 +93,5 @@ public class NoticeController {
         return ResponseEntity.noContent().build();
     }
 }
+
+

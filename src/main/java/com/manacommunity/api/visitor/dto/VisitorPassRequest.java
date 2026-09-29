@@ -1,5 +1,6 @@
 package com.manacommunity.api.visitor.dto;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
@@ -22,3 +23,4 @@ public class VisitorPassRequest {
     private String guard;
     private String visitorPhoto; // Base64 or URL
 }
+

@@ -1,5 +1,7 @@
 package com.manacommunity.api.visitor.repository;
 
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.visitor.entity.VisitorPass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -40,3 +42,5 @@ public interface VisitorPassRepository extends JpaRepository<VisitorPass, Long> 
             @Param("communityId") Long communityId,
             @Param("since") LocalDateTime since);
 }
+
+

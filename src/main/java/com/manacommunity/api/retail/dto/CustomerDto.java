@@ -1,5 +1,6 @@
 package com.manacommunity.api.retail.dto;
 
+import com.manacommunity.common.enums.*;
 import lombok.*;
 
 @Data
@@ -13,3 +14,4 @@ public class CustomerDto {
     private String email;
     private String phone;
 }
+

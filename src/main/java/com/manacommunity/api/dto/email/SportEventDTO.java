@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto.email;
 
+import com.manacommunity.common.enums.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,3 +21,4 @@ public class SportEventDTO {
     /** Presentation-only accent colour for the sport icon tile (resolved in the service). */
     private String iconBgColor;
 }
+

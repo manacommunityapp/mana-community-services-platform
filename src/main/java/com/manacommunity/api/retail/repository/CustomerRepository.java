@@ -1,5 +1,6 @@
 package com.manacommunity.api.retail.repository;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.retail.entity.Customer;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -9,3 +10,4 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
 
     List<Customer> findByCommunityIdOrderByNameAsc(Long communityId);
 }
+

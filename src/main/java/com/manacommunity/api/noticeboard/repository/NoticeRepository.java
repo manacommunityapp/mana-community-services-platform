@@ -1,5 +1,7 @@
 package com.manacommunity.api.noticeboard.repository;
 
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.noticeboard.entity.Notice;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -30,3 +32,5 @@ public interface NoticeRepository extends JpaRepository<Notice, Long> {
 
     List<Notice> findByCommunityIdOrderByCreatedAtDesc(Long communityId);
 }
+
+

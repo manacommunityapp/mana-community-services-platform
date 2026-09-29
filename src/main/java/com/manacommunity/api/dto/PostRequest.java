@@ -1,6 +1,7 @@
 package com.manacommunity.api.dto;
 
-import com.manacommunity.api.model.PostType;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.enums.PostType;
 
 public record PostRequest(
     String content,
@@ -11,3 +12,5 @@ public record PostRequest(
     String pollQuestion,
     String pollOptions
 ) {}
+
+

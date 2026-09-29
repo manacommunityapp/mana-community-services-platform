@@ -1,9 +1,11 @@
 package com.manacommunity.api.service;
 
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.dto.NotificationCountResponse;
 import com.manacommunity.api.dto.NotificationResponse;
 import com.manacommunity.api.model.*;
-import com.manacommunity.api.user.repository.AppUserRepository;
+import com.manacommunity.common.user.repository.AppUserRepository;
 import com.manacommunity.api.repository.CommunityRepository;
 import com.manacommunity.api.repository.NotificationRepository;
 import lombok.RequiredArgsConstructor;
@@ -329,3 +331,6 @@ public class NotificationManagementService {
         );
     }
 }
+
+
+

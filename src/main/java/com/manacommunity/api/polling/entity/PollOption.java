@@ -1,5 +1,6 @@
 package com.manacommunity.api.polling.entity;
 
+import com.manacommunity.common.enums.*;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -28,3 +29,4 @@ public class PollOption {
     @EqualsAndHashCode.Exclude
     private Poll poll;
 }
+

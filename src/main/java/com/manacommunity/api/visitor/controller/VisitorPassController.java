@@ -1,7 +1,8 @@
 package com.manacommunity.api.visitor.controller;
 
-import com.manacommunity.api.user.model.AppUser;
-import com.manacommunity.api.user.security.UserPrincipal;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.user.model.AppUser;
+import com.manacommunity.common.user.security.UserPrincipal;
 import com.manacommunity.api.user.service.LoggedInUserService;
 import com.manacommunity.api.visitor.dto.VisitorPassRequest;
 import com.manacommunity.api.visitor.dto.VisitorPassResponse;
@@ -174,3 +175,5 @@ public class VisitorPassController {
         return ResponseEntity.ok(visitorPassService.getRecentAuditLogs());
     }
 }
+
+

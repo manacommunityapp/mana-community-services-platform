@@ -1,6 +1,7 @@
 package com.manacommunity.api.retail.service;
 
-import com.manacommunity.api.model.Community;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.retail.dto.RetailProductDto;
 import com.manacommunity.api.retail.entity.RetailProduct;
 import com.manacommunity.api.retail.repository.RetailProductRepository;
@@ -69,3 +70,5 @@ public class RetailProductService {
                 .build();
     }
 }
+
+

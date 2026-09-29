@@ -1,5 +1,6 @@
 package com.manacommunity.api.polling.dto;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
@@ -23,3 +24,4 @@ public class PollRequest {
     @NotEmpty
     private List<String> options;
 }
+

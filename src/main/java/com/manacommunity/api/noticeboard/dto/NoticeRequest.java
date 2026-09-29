@@ -1,5 +1,6 @@
 package com.manacommunity.api.noticeboard.dto;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
@@ -17,3 +18,4 @@ public class NoticeRequest {
     private boolean pinned;
     private String expiresOn;
 }
+

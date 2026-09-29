@@ -1,6 +1,7 @@
 package com.manacommunity.api.polling.service;
 
-import com.manacommunity.api.model.Community;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.polling.dto.PollRequest;
 import com.manacommunity.api.polling.dto.PollResponse;
 import com.manacommunity.api.polling.entity.Poll;
@@ -8,7 +9,7 @@ import com.manacommunity.api.polling.entity.PollOption;
 import com.manacommunity.api.polling.entity.PollVote;
 import com.manacommunity.api.polling.repository.PollRepository;
 import com.manacommunity.api.polling.repository.PollVoteRepository;
-import com.manacommunity.api.user.model.AppUser;
+import com.manacommunity.common.user.model.AppUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -157,3 +158,5 @@ public class PollService {
         return dt != null ? dt.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME) : null;
     }
 }
+
+

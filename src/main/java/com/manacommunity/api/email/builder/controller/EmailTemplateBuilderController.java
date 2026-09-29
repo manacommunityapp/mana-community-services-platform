@@ -1,5 +1,6 @@
 package com.manacommunity.api.email.builder.controller;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.email.builder.dto.AssetUploadResponse;
 import com.manacommunity.api.email.builder.dto.EmailTemplateRequest;
 import com.manacommunity.api.email.builder.dto.EmailTemplateResponse;
@@ -105,3 +106,4 @@ public class EmailTemplateBuilderController {
                 .body(resource);
     }
 }
+

@@ -1,5 +1,7 @@
 package com.manacommunity.api.helpdesk.repository;
 
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.helpdesk.entity.Ticket;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -30,3 +32,5 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
 
     long countByCommunityIdAndStatus(Long communityId, Ticket.TicketStatus status);
 }
+
+

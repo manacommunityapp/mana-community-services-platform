@@ -1,5 +1,7 @@
 package com.manacommunity.api.email;
 
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 /**
  * The set of transactional emails this application sends — the full Sports
  * Tournament email flow. Each value maps to a Thymeleaf template under
@@ -119,3 +121,5 @@ public enum EmailTemplate {
      */
     public record Trigger(String menuPath, boolean wired, String description) {}
 }
+
+

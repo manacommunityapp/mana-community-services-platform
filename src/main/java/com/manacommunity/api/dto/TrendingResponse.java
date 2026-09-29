@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,3 +18,4 @@ public class TrendingResponse {
     private Integer engagementCount;
     private Double score;
 }
+

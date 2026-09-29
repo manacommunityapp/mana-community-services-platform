@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -18,3 +19,4 @@ public record InventoryScrapResponse(
     LocalDateTime scrappedAt,
     LocalDateTime createdAt
 ) {}
+

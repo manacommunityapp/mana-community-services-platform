@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto.email;
 
+import com.manacommunity.common.enums.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,3 +15,4 @@ public class TimelineDTO {
     private String title;
     private String description;
 }
+

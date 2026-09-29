@@ -1,5 +1,6 @@
 package com.manacommunity.api.retail.repository;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.retail.entity.RetailProduct;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -9,3 +10,4 @@ public interface RetailProductRepository extends JpaRepository<RetailProduct, Lo
 
     List<RetailProduct> findByCommunityIdOrderByNameAsc(Long communityId);
 }
+

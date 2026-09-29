@@ -1,5 +1,6 @@
 package com.manacommunity.api.email.builder.controller;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.email.builder.dto.EmailThemeRequest;
 import com.manacommunity.api.email.builder.dto.EmailThemeResponse;
 import com.manacommunity.api.email.builder.service.EmailTemplateBuilderService;
@@ -55,3 +56,4 @@ public class EmailThemeBuilderController {
         return ResponseEntity.ok().build();
     }
 }
+

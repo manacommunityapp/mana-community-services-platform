@@ -1,5 +1,6 @@
 package com.manacommunity.api.visitor.entity;
 
+import com.manacommunity.common.enums.*;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -45,3 +46,4 @@ public class VisitorAuditLog {
         }
     }
 }
+

@@ -1,10 +1,13 @@
 package com.manacommunity.api.controller;
 
+import com.manacommunity.api.email.*;
+import com.manacommunity.api.service.*;
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.dto.MarkReadRequest;
 import com.manacommunity.api.dto.NotificationCountResponse;
 import com.manacommunity.api.dto.NotificationResponse;
 import com.manacommunity.api.service.NotificationManagementService;
-import com.manacommunity.api.user.security.UserPrincipal;
+import com.manacommunity.common.user.security.UserPrincipal;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -87,3 +90,6 @@ public class NotificationController {
                 isSuperAdmin ? null : communityId, Math.min(Math.max(days, 1), 365)));
     }
 }
+
+
+

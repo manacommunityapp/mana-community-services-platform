@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,3 +19,4 @@ public class EngagementBadgeDto {
     private Integer pointsValue;
     private String earnedAt;
 }
+

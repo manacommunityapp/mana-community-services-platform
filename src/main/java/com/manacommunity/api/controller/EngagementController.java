@@ -1,10 +1,14 @@
 package com.manacommunity.api.controller;
 
+import com.manacommunity.api.email.*;
+import com.manacommunity.api.service.*;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.dto.EngagementBadgeDto;
 import com.manacommunity.api.dto.EngagementScoreResponse;
 import com.manacommunity.api.dto.TrendingResponse;
-import com.manacommunity.api.user.model.AppUser;
-import com.manacommunity.api.user.security.UserPrincipal;
+import com.manacommunity.common.user.model.AppUser;
+import com.manacommunity.common.user.security.UserPrincipal;
 import com.manacommunity.api.user.service.LoggedInUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -93,3 +97,7 @@ public class EngagementController {
         return ResponseEntity.ok(leaderboard.subList(0, safeLimit));
     }
 }
+
+
+
+

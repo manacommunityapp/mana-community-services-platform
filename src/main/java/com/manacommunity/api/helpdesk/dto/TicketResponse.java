@@ -1,5 +1,6 @@
 package com.manacommunity.api.helpdesk.dto;
 
+import com.manacommunity.common.enums.*;
 import lombok.Builder;
 import lombok.Data;
 
@@ -37,3 +38,4 @@ public class TicketResponse {
         private String createdAt;
     }
 }
+

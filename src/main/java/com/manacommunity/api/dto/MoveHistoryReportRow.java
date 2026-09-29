@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -12,3 +13,4 @@ public record MoveHistoryReportRow(
     String destLocation,
     BigDecimal qtyDone
 ) {}
+

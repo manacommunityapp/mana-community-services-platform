@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
@@ -12,3 +13,4 @@ public record InventoryScrapRequest(
     @NotNull @Positive BigDecimal quantity,
     @Size(max = 500) String reason
 ) {}
+

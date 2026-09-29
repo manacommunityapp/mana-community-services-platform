@@ -1,6 +1,7 @@
 package com.manacommunity.api.helpdesk.entity;
 
-import com.manacommunity.api.user.model.AppUser;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.user.model.AppUser;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -37,3 +38,5 @@ public class TicketComment {
         createdAt = LocalDateTime.now();
     }
 }
+
+

@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import lombok.Builder;
 import lombok.Data;
 
@@ -25,3 +26,4 @@ public class AuctionPlayerResponse {
     private Boolean rtmUsed;
     private LocalDateTime soldAt;
 }
+

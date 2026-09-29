@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
@@ -33,3 +34,4 @@ public record ExpenseRequest(
         @Size(max = 1000, message = "Description must be at most 1000 characters")
         String description
 ) {}
+

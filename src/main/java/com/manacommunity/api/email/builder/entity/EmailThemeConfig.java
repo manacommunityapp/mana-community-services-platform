@@ -1,5 +1,6 @@
 package com.manacommunity.api.email.builder.entity;
 
+import com.manacommunity.common.enums.*;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -47,3 +48,4 @@ public class EmailThemeConfig {
         updatedAt = LocalDateTime.now();
     }
 }
+

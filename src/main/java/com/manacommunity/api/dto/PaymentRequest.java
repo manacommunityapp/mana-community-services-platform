@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.model.PaymentMode;
 import lombok.Data;
 
@@ -11,3 +12,4 @@ public class PaymentRequest {
     private String paymentReference;
     private LocalDateTime paidAt;
 }
+

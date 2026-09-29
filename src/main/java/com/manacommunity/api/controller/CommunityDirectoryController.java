@@ -1,11 +1,15 @@
 package com.manacommunity.api.controller;
 
+import com.manacommunity.api.email.*;
+import com.manacommunity.api.service.*;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.dto.CommunityLeaderRequest;
 import com.manacommunity.api.dto.CommunityLeaderResponse;
 import com.manacommunity.api.service.CommunityDirectoryService;
 import com.manacommunity.api.service.CommunityDirectoryService.DirectoryStats;
-import com.manacommunity.api.user.model.AppUser;
-import com.manacommunity.api.user.security.UserPrincipal;
+import com.manacommunity.common.user.model.AppUser;
+import com.manacommunity.common.user.security.UserPrincipal;
 import com.manacommunity.api.user.service.LoggedInUserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -107,3 +111,7 @@ public class CommunityDirectoryController {
         return user.getCommunity().getId();
     }
 }
+
+
+
+

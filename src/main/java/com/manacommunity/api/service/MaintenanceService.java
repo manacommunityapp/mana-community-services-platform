@@ -1,5 +1,6 @@
 package com.manacommunity.api.service;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.model.MaintenanceRecord;
 import com.manacommunity.api.repository.MaintenanceRecordRepository;
 import lombok.RequiredArgsConstructor;
@@ -37,3 +38,4 @@ public class MaintenanceService {
         });
     }
 }
+

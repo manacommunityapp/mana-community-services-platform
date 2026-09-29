@@ -1,5 +1,6 @@
 package com.manacommunity.api.email.builder.dto;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -10,3 +11,4 @@ public record EmailThemeRequest(
         @NotBlank String themeJson,
         Boolean isDefault
 ) {}
+

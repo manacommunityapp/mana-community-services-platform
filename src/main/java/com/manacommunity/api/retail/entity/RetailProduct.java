@@ -1,5 +1,7 @@
 package com.manacommunity.api.retail.entity;
 
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -41,7 +43,7 @@ public class RetailProduct {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "community_id")
-    private com.manacommunity.api.model.Community community;
+    private com.manacommunity.common.model.Community community;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -64,3 +66,6 @@ public class RetailProduct {
         updatedAt = LocalDateTime.now();
     }
 }
+
+
+

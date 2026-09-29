@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto.scheduler;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 import java.util.List;
@@ -37,3 +38,4 @@ public record TournamentConfigRequest(
     Integer  pointsForDraw,
     Integer  pointsForLoss
 ) {}
+

@@ -1,6 +1,7 @@
 package com.manacommunity.api.email;
 
-import com.manacommunity.api.model.Community;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -49,3 +50,5 @@ public class EmailProperties {
 
     public enum RecipientMode { NONE, REDIRECT, CC }
 }
+
+

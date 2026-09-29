@@ -1,11 +1,12 @@
 package com.manacommunity.api.noticeboard.service;
 
-import com.manacommunity.api.model.Community;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.noticeboard.dto.NoticeRequest;
 import com.manacommunity.api.noticeboard.dto.NoticeResponse;
 import com.manacommunity.api.noticeboard.entity.Notice;
 import com.manacommunity.api.noticeboard.repository.NoticeRepository;
-import com.manacommunity.api.user.model.AppUser;
+import com.manacommunity.common.user.model.AppUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -142,3 +143,5 @@ public class NoticeService {
         return result != null ? result : defaultVal;
     }
 }
+
+

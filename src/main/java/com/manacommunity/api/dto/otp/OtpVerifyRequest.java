@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto.otp;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
@@ -12,3 +13,4 @@ public class OtpVerifyRequest {
     @NotBlank
     private String code;
 }
+

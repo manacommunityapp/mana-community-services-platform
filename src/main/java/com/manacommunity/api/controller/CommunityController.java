@@ -1,10 +1,13 @@
 package com.manacommunity.api.controller;
 
-import com.manacommunity.api.model.Community;
+import com.manacommunity.api.email.*;
+import com.manacommunity.api.service.*;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 
-import com.manacommunity.api.user.model.AppUser;
+import com.manacommunity.common.user.model.AppUser;
 import com.manacommunity.api.response.CommunityResponse;
-import com.manacommunity.api.user.security.UserPrincipal;
+import com.manacommunity.common.user.security.UserPrincipal;
 import com.manacommunity.api.service.CommunityService;
 import com.manacommunity.api.user.service.LoggedInUserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -101,3 +104,6 @@ public class CommunityController {
         return ResponseEntity.ok(communityService.updateEnabledModules(id, body.get("modules")));
     }
 }
+
+
+

@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto.scheduler;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
@@ -67,3 +68,4 @@ public record MatchResultDetailRequest(
         int noBalls
     ) {}
 }
+

@@ -1,6 +1,7 @@
 package com.manacommunity.api.retail.service;
 
-import com.manacommunity.api.model.Community;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.retail.dto.SupplierDto;
 import com.manacommunity.api.retail.entity.Supplier;
 import com.manacommunity.api.retail.repository.SupplierRepository;
@@ -64,3 +65,5 @@ public class SupplierService {
                 .build();
     }
 }
+
+

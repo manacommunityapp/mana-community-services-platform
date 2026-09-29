@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Min;
@@ -12,3 +13,4 @@ public record AuctionTeamRequest(
     String colorHex,
     @NotNull @Min(1000) Long totalBudget
 ) {}
+

@@ -1,10 +1,11 @@
 package com.manacommunity.api.retail.controller;
 
-import com.manacommunity.api.user.model.AppUser;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.user.model.AppUser;
 import com.manacommunity.api.retail.dto.RetailOrderDto;
 import com.manacommunity.api.retail.service.RetailOrderService;
 import com.manacommunity.api.user.service.LoggedInUserService;
-import com.manacommunity.api.user.security.UserPrincipal;
+import com.manacommunity.common.user.security.UserPrincipal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -57,3 +58,5 @@ public class RetailOrderController {
         return ResponseEntity.ok().build();
     }
 }
+
+

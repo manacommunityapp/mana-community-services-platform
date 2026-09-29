@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -9,3 +10,4 @@ public record InventoryLocationRequest(
     @Size(max = 100) String barcode,
     Long warehouseId
 ) {}
+

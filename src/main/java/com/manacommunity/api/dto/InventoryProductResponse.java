@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import java.math.BigDecimal;
 
 public record InventoryProductResponse(
@@ -14,3 +15,4 @@ public record InventoryProductResponse(
     Long categId,
     BigDecimal qtyAvailable
 ) {}
+

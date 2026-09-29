@@ -1,5 +1,6 @@
 package com.manacommunity.api.retail.entity;
 
+import com.manacommunity.common.enums.*;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -30,3 +31,4 @@ public class RetailOrderLine {
     @Column(name = "unit_price", nullable = false, precision = 12, scale = 2)
     private BigDecimal unitPrice;
 }
+

@@ -1,5 +1,6 @@
 package com.manacommunity.api.retail.repository;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.retail.entity.RetailOrder;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -14,3 +15,4 @@ public interface RetailOrderRepository extends JpaRepository<RetailOrder, Long> 
 
     long countByCommunityIdAndOrderType(Long communityId, RetailOrder.OrderType orderType);
 }
+

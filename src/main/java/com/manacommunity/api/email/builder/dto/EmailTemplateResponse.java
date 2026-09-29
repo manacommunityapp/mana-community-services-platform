@@ -1,5 +1,6 @@
 package com.manacommunity.api.email.builder.dto;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.email.builder.entity.CustomEmailTemplate;
 import com.manacommunity.api.email.builder.entity.TemplateStatus;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -79,3 +80,4 @@ public record EmailTemplateResponse(
         }
     }
 }
+

@@ -1,5 +1,6 @@
 package com.manacommunity.api.email.builder.entity;
 
+import com.manacommunity.common.enums.*;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -104,3 +105,4 @@ public class CustomEmailTemplate {
         updatedAt = LocalDateTime.now();
     }
 }
+

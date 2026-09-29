@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto.otp;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -14,3 +15,4 @@ public class OtpSendRequest {
     /** Optional recipient display name for a friendlier email greeting. */
     private String name;
 }
+

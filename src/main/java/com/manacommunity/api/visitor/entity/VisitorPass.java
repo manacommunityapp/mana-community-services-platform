@@ -1,7 +1,8 @@
 package com.manacommunity.api.visitor.entity;
 
-import com.manacommunity.api.model.Community;
-import com.manacommunity.api.user.model.AppUser;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
+import com.manacommunity.common.user.model.AppUser;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -110,3 +111,5 @@ public class VisitorPass {
     public enum PassType { GUEST, DELIVERY, MAID, VENDOR, FAMILY, RECURRING, PRE_APPROVED, WALK_IN, OTHER }
     public enum PassStatus { PENDING, APPROVED, CHECKED_IN, CHECKED_OUT, REJECTED, EXPIRED }
 }
+
+

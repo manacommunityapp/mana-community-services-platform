@@ -1,5 +1,6 @@
 package com.manacommunity.api.helpdesk.dto;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
@@ -15,3 +16,4 @@ public class TicketRequest {
     private String category;
     private String priority;
 }
+

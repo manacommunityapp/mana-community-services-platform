@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -9,3 +10,4 @@ public record InventoryWarehouseRequest(
     String receptionSteps,   // ONE_STEP, TWO_STEPS, THREE_STEPS
     String deliverySteps
 ) {}
+

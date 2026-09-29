@@ -1,8 +1,11 @@
 package com.manacommunity.api.controller;
 
+import com.manacommunity.api.email.*;
+import com.manacommunity.api.service.*;
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.dto.*;
-import com.manacommunity.api.user.model.AppUser;
-import com.manacommunity.api.user.security.UserPrincipal;
+import com.manacommunity.common.user.model.AppUser;
+import com.manacommunity.common.user.security.UserPrincipal;
 import com.manacommunity.api.service.FeedService;
 import com.manacommunity.api.user.service.LoggedInUserService;
 import lombok.RequiredArgsConstructor;
@@ -99,3 +102,6 @@ public class FeedController {
         return ResponseEntity.ok(response);
     }
 }
+
+
+

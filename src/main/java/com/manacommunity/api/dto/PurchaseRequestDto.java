@@ -1,6 +1,7 @@
 package com.manacommunity.api.dto;
 
-import com.manacommunity.api.model.ExpenseCategory;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.enums.ExpenseCategory;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -18,3 +19,5 @@ public class PurchaseRequestDto {
     private String approvalNotes;
     private String purchaseOrderNumber;
 }
+
+

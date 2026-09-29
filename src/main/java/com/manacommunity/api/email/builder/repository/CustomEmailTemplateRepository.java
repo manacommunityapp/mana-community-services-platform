@@ -1,5 +1,6 @@
 package com.manacommunity.api.email.builder.repository;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.email.builder.entity.CustomEmailTemplate;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -14,3 +15,4 @@ public interface CustomEmailTemplateRepository extends JpaRepository<CustomEmail
 
     Optional<CustomEmailTemplate> findByCommunityIdAndTemplateKey(Long communityId, String templateKey);
 }
+

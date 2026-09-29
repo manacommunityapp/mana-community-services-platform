@@ -1,5 +1,6 @@
 package com.manacommunity.api.polling.repository;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.polling.entity.PollVote;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -15,3 +16,4 @@ public interface PollVoteRepository extends JpaRepository<PollVote, Long> {
 
     boolean existsByPollIdAndVoterId(Long pollId, Long voterId);
 }
+

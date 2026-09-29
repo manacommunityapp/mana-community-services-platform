@@ -1,5 +1,6 @@
 package com.manacommunity.api.email.builder.service;
 
+import com.manacommunity.common.enums.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.manacommunity.api.email.builder.dto.AssetUploadResponse;
 import com.manacommunity.api.email.builder.dto.EmailTemplateRequest;
@@ -7,7 +8,7 @@ import com.manacommunity.api.email.builder.entity.CustomEmailTemplate;
 import com.manacommunity.api.email.builder.entity.TemplateStatus;
 import com.manacommunity.api.email.builder.repository.CustomEmailTemplateRepository;
 import com.manacommunity.api.exception.InvalidFileUploadException;
-import com.manacommunity.api.exception.ResourceNotFoundException;
+import com.manacommunity.common.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -148,3 +149,5 @@ public class EmailTemplateBuilderService {
         }
     }
 }
+
+

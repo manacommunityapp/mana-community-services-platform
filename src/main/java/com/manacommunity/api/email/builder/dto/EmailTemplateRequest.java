@@ -1,5 +1,6 @@
 package com.manacommunity.api.email.builder.dto;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.email.builder.entity.TemplateStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -30,3 +31,4 @@ public record EmailTemplateRequest(
         String themeJson,
         String generatedCss
 ) {}
+

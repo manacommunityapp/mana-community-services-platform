@@ -1,6 +1,7 @@
 package com.manacommunity.api.retail.service;
 
-import com.manacommunity.api.model.Community;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.retail.dto.RetailOrderDto;
 import com.manacommunity.api.retail.entity.RetailOrder;
 import com.manacommunity.api.retail.entity.RetailOrderLine;
@@ -160,3 +161,5 @@ public class RetailOrderService {
                 .build();
     }
 }
+
+

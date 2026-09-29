@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto.otp;
 
+import com.manacommunity.common.enums.*;
 /**
  * Result of an OTP send/verify call.
  *
@@ -21,3 +22,4 @@ public record OtpResponse(boolean success, boolean verified, String message) {
         return new OtpResponse(false, false, message);
     }
 }
+

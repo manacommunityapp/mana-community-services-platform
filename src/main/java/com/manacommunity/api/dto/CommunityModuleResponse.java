@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 public record CommunityModuleResponse(
     Long id,
     Long communityId,
@@ -8,3 +9,4 @@ public record CommunityModuleResponse(
     Boolean isEnabled,
     Integer sortOrder
 ) {}
+

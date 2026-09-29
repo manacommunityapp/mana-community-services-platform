@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import lombok.Builder;
 import lombok.Data;
 import java.util.List;
@@ -13,3 +14,4 @@ public class SystemLogResponse {
     private int totalLinesReturned;
     private String logType;
 }
+

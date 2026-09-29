@@ -1,5 +1,6 @@
 package com.manacommunity.api.service;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.dto.CommunityModuleBulkRequest;
 import com.manacommunity.api.dto.CommunityModuleResponse;
 
@@ -19,3 +20,4 @@ public interface CommunityModuleService {
 
     boolean isModuleEnabled(Long communityId, String moduleKey);
 }
+

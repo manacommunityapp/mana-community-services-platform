@@ -1,5 +1,6 @@
 package com.manacommunity.api.noticeboard.dto;
 
+import com.manacommunity.common.enums.*;
 import lombok.Builder;
 import lombok.Data;
 
@@ -20,3 +21,4 @@ public class NoticeResponse {
     private String createdAt;
     private String updatedAt;
 }
+

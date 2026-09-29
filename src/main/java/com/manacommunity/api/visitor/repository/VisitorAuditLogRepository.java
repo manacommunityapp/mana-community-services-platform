@@ -1,5 +1,6 @@
 package com.manacommunity.api.visitor.repository;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.visitor.entity.VisitorAuditLog;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -9,3 +10,4 @@ public interface VisitorAuditLogRepository extends JpaRepository<VisitorAuditLog
     List<VisitorAuditLog> findByVisitorPassIdOrderByTimestampDesc(Long visitorPassId);
     List<VisitorAuditLog> findTop50ByOrderByTimestampDesc();
 }
+

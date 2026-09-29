@@ -1,13 +1,14 @@
 package com.manacommunity.api.helpdesk.service;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.helpdesk.dto.TicketRequest;
 import com.manacommunity.api.helpdesk.dto.TicketResponse;
 import com.manacommunity.api.helpdesk.entity.Ticket;
 import com.manacommunity.api.helpdesk.entity.TicketComment;
 import com.manacommunity.api.helpdesk.repository.TicketRepository;
-import com.manacommunity.api.model.Community;
-import com.manacommunity.api.user.model.AppUser;
-import com.manacommunity.api.user.repository.AppUserRepository;
+import com.manacommunity.common.model.Community;
+import com.manacommunity.common.user.model.AppUser;
+import com.manacommunity.common.user.repository.AppUserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -159,3 +160,5 @@ public class TicketService {
         return r != null ? r : def;
     }
 }
+
+

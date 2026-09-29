@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import lombok.Data;
 
 @Data
@@ -8,3 +9,4 @@ public class CheckoutRequest {
     private String borrowedByFlat;
     private String expectedReturnAt;
 }
+

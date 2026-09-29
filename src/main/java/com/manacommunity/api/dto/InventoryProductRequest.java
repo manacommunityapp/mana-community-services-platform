@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
@@ -15,3 +16,4 @@ public record InventoryProductRequest(
     String tracking,    // NONE, LOT, SERIAL
     Long categId
 ) {}
+

@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 public record InventoryWarehouseResponse(
     Long id,
     String name,
@@ -9,3 +10,4 @@ public record InventoryWarehouseResponse(
     String receptionSteps,
     String deliverySteps
 ) {}
+

@@ -1,9 +1,10 @@
 package com.manacommunity.api.email.builder.service;
 
+import com.manacommunity.common.enums.*;
 import com.manacommunity.api.email.builder.dto.EmailThemeRequest;
 import com.manacommunity.api.email.builder.entity.EmailThemeConfig;
 import com.manacommunity.api.email.builder.repository.EmailThemeConfigRepository;
-import com.manacommunity.api.exception.ResourceNotFoundException;
+import com.manacommunity.common.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -71,3 +72,5 @@ public class EmailThemeBuilderService {
                 });
     }
 }
+
+

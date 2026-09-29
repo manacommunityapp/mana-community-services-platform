@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto.scheduler;
 
+import com.manacommunity.common.enums.*;
 public record StandingResponse(
     int     position,
     Long    teamId,
@@ -13,3 +14,4 @@ public record StandingResponse(
     double  netRunRate,
     boolean qualified
 ) {}
+

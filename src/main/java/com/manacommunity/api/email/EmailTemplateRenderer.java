@@ -1,5 +1,6 @@
 package com.manacommunity.api.email;
 
+import com.manacommunity.common.enums.*;
 import lombok.RequiredArgsConstructor;
 import org.thymeleaf.ITemplateEngine;
 import org.thymeleaf.context.Context;
@@ -52,3 +53,4 @@ public class EmailTemplateRenderer {
         return html;
     }
 }
+

@@ -1,6 +1,7 @@
 package com.manacommunity.api.email;
 
-import com.manacommunity.api.user.model.AppUser;
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.user.model.AppUser;
 import com.manacommunity.api.model.*;
 import com.manacommunity.api.service.NotificationManagementService;
 import lombok.RequiredArgsConstructor;
@@ -162,3 +163,5 @@ public class TournamentResultEmailService {
         return support.isBlank(value) ? fallback : value.trim();
     }
 }
+
+

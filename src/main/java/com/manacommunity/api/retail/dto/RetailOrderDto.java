@@ -1,5 +1,6 @@
 package com.manacommunity.api.retail.dto;
 
+import com.manacommunity.common.enums.*;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -32,3 +33,4 @@ public class RetailOrderDto {
         private BigDecimal unitPrice;
     }
 }
+

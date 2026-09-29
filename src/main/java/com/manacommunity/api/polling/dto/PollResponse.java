@@ -1,5 +1,6 @@
 package com.manacommunity.api.polling.dto;
 
+import com.manacommunity.common.enums.*;
 import lombok.Builder;
 import lombok.Data;
 
@@ -34,3 +35,4 @@ public class PollResponse {
         private boolean selected;
     }
 }
+

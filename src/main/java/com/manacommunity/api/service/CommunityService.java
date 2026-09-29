@@ -1,5 +1,7 @@
 package com.manacommunity.api.service;
 
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import com.manacommunity.api.response.CommunityResponse;
 
 import java.util.List;
@@ -24,3 +26,5 @@ public interface CommunityService {
     /** Updates the list of enabled feature modules for a community. */
     CommunityResponse updateEnabledModules(Long id, List<String> modules);
 }
+
+

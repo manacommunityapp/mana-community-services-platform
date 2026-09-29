@@ -1,5 +1,6 @@
 package com.manacommunity.api.dto.scheduler;
 
+import com.manacommunity.common.enums.*;
 import java.util.List;
 
 public record BulkMatchSaveRequest(List<MatchData> matches) {
@@ -22,3 +23,4 @@ public record BulkMatchSaveRequest(List<MatchData> matches) {
         String  status       // "SCHEDULED"
     ) {}
 }
+

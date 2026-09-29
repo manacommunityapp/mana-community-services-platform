@@ -1,5 +1,7 @@
 package com.manacommunity.api.retail.entity;
 
+import com.manacommunity.common.enums.*;
+import com.manacommunity.common.model.Community;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -39,7 +41,7 @@ public class RetailOrder {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "community_id")
-    private com.manacommunity.api.model.Community community;
+    private com.manacommunity.common.model.Community community;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
@@ -71,3 +73,6 @@ public class RetailOrder {
         OPEN, PENDING, FULFILLED
     }
 }
+
+
+

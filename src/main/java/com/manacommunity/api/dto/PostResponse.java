@@ -1,8 +1,9 @@
 package com.manacommunity.api.dto;
 
+import com.manacommunity.common.enums.*;
 import java.time.LocalDateTime;
 
-import com.manacommunity.api.model.PostType;
+import com.manacommunity.common.enums.PostType;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -28,3 +29,5 @@ public record PostResponse(
     Map<String, Long> pollVotes,
     String userVotedOption
 ) {}
+
+
