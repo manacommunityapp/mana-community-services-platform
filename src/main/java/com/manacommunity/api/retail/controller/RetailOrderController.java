@@ -46,7 +46,9 @@ public class RetailOrderController {
             @PathVariable Long id,
             @RequestBody RetailOrderDto dto,
             @AuthenticationPrincipal UserPrincipal principal) {
-        return ResponseEntity.ok(orderService.updateOrder(id, dto));
+        AppUser user = loggedInUserService.resolve(principal);
+        Long communityScope = user.hasRole("SUPER_ADMIN") ? null : user.getCommunity().getId();
+        return ResponseEntity.ok(orderService.updateOrder(id, dto, communityScope));
     }
 
     @DeleteMapping("/{id}")
@@ -54,7 +56,9 @@ public class RetailOrderController {
     public ResponseEntity<Void> deleteOrder(
             @PathVariable Long id,
             @AuthenticationPrincipal UserPrincipal principal) {
-        orderService.deleteOrder(id);
+        AppUser user = loggedInUserService.resolve(principal);
+        Long communityScope = user.hasRole("SUPER_ADMIN") ? null : user.getCommunity().getId();
+        orderService.deleteOrder(id, communityScope);
         return ResponseEntity.ok().build();
     }
 }

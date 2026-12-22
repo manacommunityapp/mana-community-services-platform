@@ -7,10 +7,15 @@ import com.manacommunity.common.model.Community;
 import com.manacommunity.api.dto.CommunityModuleBulkRequest;
 import com.manacommunity.api.dto.CommunityModuleResponse;
 import com.manacommunity.api.service.CommunityModuleService;
+import com.manacommunity.api.user.service.LoggedInUserService;
+import com.manacommunity.common.exception.UnauthorizedActionException;
+import com.manacommunity.common.user.model.AppUser;
+import com.manacommunity.common.user.security.UserPrincipal;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,10 +27,23 @@ import java.util.Map;
 public class CommunityModuleController {
 
     private final CommunityModuleService communityModuleService;
+    private final LoggedInUserService loggedInUserService;
 
     @GetMapping("/{communityId}")
     @PreAuthorize("hasAnyRole('ADMIN','SUPER_ADMIN','COMMUNITY_ADMIN')")
-    public ResponseEntity<List<CommunityModuleResponse>> getModules(@PathVariable Long communityId) {
+    public ResponseEntity<List<CommunityModuleResponse>> getModules(
+            @PathVariable Long communityId,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        AppUser caller = loggedInUserService.resolve(principal);
+        if (caller == null) {
+            throw new UnauthorizedActionException("Authentication required");
+        }
+        if (!caller.hasRole("SUPER_ADMIN") && !caller.hasRole("ROLE_SUPER_ADMIN")) {
+            Long callerCommunityId = caller.getCommunity() != null ? caller.getCommunity().getId() : null;
+            if (callerCommunityId == null || !callerCommunityId.equals(communityId)) {
+                throw new UnauthorizedActionException("Cross-community module read denied");
+            }
+        }
         return ResponseEntity.ok(communityModuleService.getModulesForCommunity(communityId));
     }
 

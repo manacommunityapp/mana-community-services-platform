@@ -3,6 +3,7 @@ package com.manacommunity.api.controller;
 import com.manacommunity.api.email.*;
 import com.manacommunity.api.service.*;
 import com.manacommunity.common.enums.*;
+import com.manacommunity.common.exception.UnauthorizedActionException;
 import com.manacommunity.common.model.Community;
 
 import com.manacommunity.common.user.model.AppUser;
@@ -75,6 +76,7 @@ public class CommunityController {
             @PathVariable Long id,
             @Valid @RequestBody CommunityResponse request,
             @AuthenticationPrincipal UserPrincipal principal) {
+        verifyCommunityAdminScope(principal, id);
         return ResponseEntity.ok(communityService.updateCommunity(id, request));
     }
 
@@ -87,8 +89,23 @@ public class CommunityController {
     public ResponseEntity<Void> deleteCommunity(
             @PathVariable Long id,
             @AuthenticationPrincipal UserPrincipal principal) {
+        verifyCommunityAdminScope(principal, id);
         communityService.deleteCommunity(id);
         return ResponseEntity.noContent().build();
+    }
+
+    private void verifyCommunityAdminScope(UserPrincipal principal, Long targetCommunityId) {
+        AppUser caller = loggedInUserService.resolve(principal);
+        if (caller == null) {
+            throw new UnauthorizedActionException("Authentication required");
+        }
+        if (caller.hasRole("SUPER_ADMIN") || caller.hasRole("ROLE_SUPER_ADMIN")) {
+            return;
+        }
+        Long callerCommunityId = caller.getCommunity() != null ? caller.getCommunity().getId() : null;
+        if (callerCommunityId == null || !callerCommunityId.equals(targetCommunityId)) {
+            throw new UnauthorizedActionException("Cross-community administration denied");
+        }
     }
 
     /**
