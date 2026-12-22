@@ -57,8 +57,13 @@ public class TicketController {
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('View Tickets')")
-    public ResponseEntity<TicketResponse> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(ticketService.getById(id));
+    public ResponseEntity<TicketResponse> getById(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        AppUser user = loggedInUserService.resolve(principal);
+        Long communityScope = user.hasRole("SUPER_ADMIN") ? null : user.getCommunity().getId();
+        boolean canManageAllInCommunity = hasTicketManagerAuthority(principal, user);
+        return ResponseEntity.ok(ticketService.getById(id, user.getId(), communityScope, canManageAllInCommunity));
     }
 
     @PostMapping
@@ -75,16 +80,22 @@ public class TicketController {
     @PreAuthorize("hasAuthority('Manage Tickets')")
     public ResponseEntity<TicketResponse> updateStatus(
             @PathVariable Long id,
-            @RequestBody Map<String, String> body) {
-        return ResponseEntity.ok(ticketService.updateStatus(id, body.get("status"), body.get("remarks")));
+            @RequestBody Map<String, String> body,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        AppUser user = loggedInUserService.resolve(principal);
+        Long communityScope = user.hasRole("SUPER_ADMIN") ? null : user.getCommunity().getId();
+        return ResponseEntity.ok(ticketService.updateStatus(id, body.get("status"), body.get("remarks"), communityScope));
     }
 
     @PutMapping("/{id}/assign")
     @PreAuthorize("hasAuthority('Manage Tickets')")
     public ResponseEntity<TicketResponse> assign(
             @PathVariable Long id,
-            @RequestBody Map<String, Long> body) {
-        return ResponseEntity.ok(ticketService.assign(id, body.get("assigneeId")));
+            @RequestBody Map<String, Long> body,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        AppUser user = loggedInUserService.resolve(principal);
+        Long communityScope = user.hasRole("SUPER_ADMIN") ? null : user.getCommunity().getId();
+        return ResponseEntity.ok(ticketService.assign(id, body.get("assigneeId"), communityScope));
     }
 
     @PostMapping("/{id}/comments")
@@ -94,7 +105,18 @@ public class TicketController {
             @RequestBody Map<String, String> body,
             @AuthenticationPrincipal UserPrincipal principal) {
         AppUser user = loggedInUserService.resolve(principal);
-        return ResponseEntity.ok(ticketService.addComment(id, body.get("message"), user));
+        Long communityScope = user.hasRole("SUPER_ADMIN") ? null : user.getCommunity().getId();
+        boolean canManageAllInCommunity = hasTicketManagerAuthority(principal, user);
+        return ResponseEntity.ok(ticketService.addComment(id, body.get("message"), user, communityScope, canManageAllInCommunity));
+    }
+
+    private boolean hasTicketManagerAuthority(UserPrincipal principal, AppUser user) {
+        if (user.hasRole("SUPER_ADMIN") || user.hasRole("ADMIN") || user.hasRole("COMMUNITY_ADMIN")) {
+            return true;
+        }
+        return principal != null && principal.getAuthorities() != null
+                && principal.getAuthorities().stream()
+                        .anyMatch(a -> "Manage Tickets".equals(a.getAuthority()));
     }
 }
 

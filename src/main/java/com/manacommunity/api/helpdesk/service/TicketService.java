@@ -1,6 +1,7 @@
 package com.manacommunity.api.helpdesk.service;
 
 import com.manacommunity.common.enums.*;
+import com.manacommunity.common.exception.UnauthorizedActionException;
 import com.manacommunity.api.helpdesk.dto.TicketRequest;
 import com.manacommunity.api.helpdesk.dto.TicketResponse;
 import com.manacommunity.api.helpdesk.entity.Ticket;
@@ -57,6 +58,14 @@ public class TicketService {
                 .orElseThrow(() -> new IllegalArgumentException("Ticket not found: " + id)));
     }
 
+    @Transactional(readOnly = true)
+    public TicketResponse getById(Long id, Long callerUserId, Long callerCommunityId, boolean canManageAllInCommunity) {
+        Ticket ticket = repo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Ticket not found: " + id));
+        verifyTicketAccess(ticket, callerUserId, callerCommunityId, canManageAllInCommunity);
+        return toResponse(ticket);
+    }
+
     @Transactional
     public TicketResponse create(TicketRequest req, AppUser user, Community community) {
         Ticket ticket = Ticket.builder()
@@ -74,8 +83,14 @@ public class TicketService {
 
     @Transactional
     public TicketResponse updateStatus(Long id, String status, String remarks) {
+        return updateStatus(id, status, remarks, null);
+    }
+
+    @Transactional
+    public TicketResponse updateStatus(Long id, String status, String remarks, Long callerCommunityId) {
         Ticket ticket = repo.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Ticket not found: " + id));
+        verifyTicketCommunity(ticket, callerCommunityId);
         Ticket.TicketStatus s = Ticket.TicketStatus.valueOf(status);
         ticket.setStatus(s);
         if (remarks != null) ticket.setAdminRemarks(remarks);
@@ -87,10 +102,22 @@ public class TicketService {
 
     @Transactional
     public TicketResponse assign(Long id, Long assigneeId) {
+        return assign(id, assigneeId, null);
+    }
+
+    @Transactional
+    public TicketResponse assign(Long id, Long assigneeId, Long callerCommunityId) {
         Ticket ticket = repo.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Ticket not found: " + id));
+        verifyTicketCommunity(ticket, callerCommunityId);
         AppUser assignee = userRepo.findById(assigneeId)
                 .orElseThrow(() -> new IllegalArgumentException("User not found: " + assigneeId));
+        if (callerCommunityId != null) {
+            Long assigneeCommId = assignee.getCommunity() != null ? assignee.getCommunity().getId() : null;
+            if (!callerCommunityId.equals(assigneeCommId)) {
+                throw new UnauthorizedActionException("Cannot assign ticket to user in another community");
+            }
+        }
         ticket.setAssignedTo(assignee);
         if (ticket.getStatus() == Ticket.TicketStatus.OPEN) {
             ticket.setStatus(Ticket.TicketStatus.IN_PROGRESS);
@@ -100,8 +127,15 @@ public class TicketService {
 
     @Transactional
     public TicketResponse addComment(Long ticketId, String message, AppUser author) {
+        return addComment(ticketId, message, author, null, true);
+    }
+
+    @Transactional
+    public TicketResponse addComment(Long ticketId, String message, AppUser author,
+                                     Long callerCommunityId, boolean canManageAllInCommunity) {
         Ticket ticket = repo.findById(ticketId)
                 .orElseThrow(() -> new IllegalArgumentException("Ticket not found: " + ticketId));
+        verifyTicketAccess(ticket, author != null ? author.getId() : null, callerCommunityId, canManageAllInCommunity);
         TicketComment comment = TicketComment.builder()
                 .message(message)
                 .ticket(ticket)
@@ -109,6 +143,27 @@ public class TicketService {
                 .build();
         ticket.getComments().add(comment);
         return toResponse(repo.save(ticket));
+    }
+
+    private void verifyTicketCommunity(Ticket ticket, Long callerCommunityId) {
+        if (callerCommunityId == null) {
+            return;
+        }
+        Long ticketCommId = ticket.getCommunity() != null ? ticket.getCommunity().getId() : null;
+        if (ticketCommId == null || !ticketCommId.equals(callerCommunityId)) {
+            throw new UnauthorizedActionException("Cross-community access denied for Ticket");
+        }
+    }
+
+    private void verifyTicketAccess(Ticket ticket, Long callerUserId, Long callerCommunityId, boolean canManageAllInCommunity) {
+        verifyTicketCommunity(ticket, callerCommunityId);
+        if (canManageAllInCommunity) {
+            return;
+        }
+        Long raisedById = ticket.getRaisedBy() != null ? ticket.getRaisedBy().getId() : null;
+        if (callerUserId == null || !callerUserId.equals(raisedById)) {
+            throw new UnauthorizedActionException("Only the ticket owner or community support may access this ticket");
+        }
     }
 
     private String generateTicketNumber() {

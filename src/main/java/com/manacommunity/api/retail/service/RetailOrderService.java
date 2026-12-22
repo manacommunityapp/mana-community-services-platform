@@ -1,6 +1,7 @@
 package com.manacommunity.api.retail.service;
 
 import com.manacommunity.common.enums.*;
+import com.manacommunity.common.exception.UnauthorizedActionException;
 import com.manacommunity.common.model.Community;
 import com.manacommunity.api.retail.dto.RetailOrderDto;
 import com.manacommunity.api.retail.entity.RetailOrder;
@@ -73,8 +74,14 @@ public class RetailOrderService {
 
     @Transactional
     public RetailOrderDto updateOrder(Long id, RetailOrderDto dto) {
+        return updateOrder(id, dto, null);
+    }
+
+    @Transactional
+    public RetailOrderDto updateOrder(Long id, RetailOrderDto dto, Long callerCommunityId) {
         RetailOrder order = orderRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + id));
+        verifySameCommunity(order, callerCommunityId);
 
         var oldStatus = order.getStatus();
         order.setPartyId(dto.getPartyId());
@@ -106,7 +113,27 @@ public class RetailOrderService {
 
     @Transactional
     public void deleteOrder(Long id) {
+        deleteOrder(id, null);
+    }
+
+    @Transactional
+    public void deleteOrder(Long id, Long callerCommunityId) {
+        if (callerCommunityId != null) {
+            RetailOrder order = orderRepository.findById(id)
+                    .orElseThrow(() -> new IllegalArgumentException("Order not found: " + id));
+            verifySameCommunity(order, callerCommunityId);
+        }
         orderRepository.deleteById(id);
+    }
+
+    private void verifySameCommunity(RetailOrder order, Long callerCommunityId) {
+        if (callerCommunityId == null) {
+            return;
+        }
+        Long orderCommunityId = order.getCommunity() != null ? order.getCommunity().getId() : null;
+        if (orderCommunityId == null || !orderCommunityId.equals(callerCommunityId)) {
+            throw new UnauthorizedActionException("Cross-community access denied for RetailOrder");
+        }
     }
 
     private void updateProductCounters(RetailOrder order) {
